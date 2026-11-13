@@ -1,0 +1,3 @@
+PROBLEM: Tenant red exceeds underlay MTU by 50 bytes
+PROBLEM: Tenant blue exceeds underlay MTU by 50 bytes
+Fix the design and try again: nothing was built.

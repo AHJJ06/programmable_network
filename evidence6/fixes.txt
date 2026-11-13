@@ -1,0 +1,54 @@
+== fix A: tenant MTU 1450
+PING 10.39.50.11 (10.39.50.11) 1422(1450) bytes of data.
+1430 bytes from 10.39.50.11: icmp_seq=1 ttl=64 time=1.22 ms
+
+--- 10.39.50.11 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 1.223/1.223/1.223/0.000 ms
+PING 10.39.50.11 (10.39.50.11) 1423(1451) bytes of data.
+ping: local error: message too long, mtu=1450
+
+--- 10.39.50.11 ping statistics ---
+1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 0ms
+
+Connecting to host 10.39.50.11, port 5201
+[  5] local 10.39.50.10 port 39562 connected to 10.39.50.11 port 5201
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec  74.0 MBytes   620 Mbits/sec    3    313 KBytes       
+[  5]   1.00-2.00   sec  69.4 MBytes   582 Mbits/sec    1    313 KBytes       
+[  5]   2.00-3.00   sec  63.0 MBytes   529 Mbits/sec    3    313 KBytes       
+[  5]   3.00-4.00   sec  39.0 MBytes   327 Mbits/sec    4    313 KBytes       
+[  5]   4.00-5.00   sec  68.6 MBytes   574 Mbits/sec    2    313 KBytes       
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-5.00   sec   364 MBytes   610 Mbits/sec   13             sender
+[  5]   0.00-5.00   sec   364 MBytes   611 Mbits/sec                  receiver
+
+iperf Done.
+== fix B: underlay MTU 9000
+PING 10.39.50.11 (10.39.50.11) 1472(1500) bytes of data.
+1480 bytes from 10.39.50.11: icmp_seq=1 ttl=64 time=1.50 ms
+
+--- 10.39.50.11 ping statistics ---
+1 packets transmitted, 1 received, 0% packet loss, time 0ms
+rtt min/avg/max/mdev = 1.498/1.498/1.498/0.000 ms
+PING 10.39.50.11 (10.39.50.11) 1473(1501) bytes of data.
+ping: local error: message too long, mtu=1500
+
+--- 10.39.50.11 ping statistics ---
+1 packets transmitted, 0 received, +1 errors, 100% packet loss, time 0ms
+
+Connecting to host 10.39.50.11, port 5201
+[  5] local 10.39.50.10 port 34042 connected to 10.39.50.11 port 5201
+[ ID] Interval           Transfer     Bitrate         Retr  Cwnd
+[  5]   0.00-1.00   sec  76.4 MBytes   640 Mbits/sec    1    314 KBytes       
+[  5]   1.00-2.00   sec  38.8 MBytes   325 Mbits/sec    0    314 KBytes       
+[  5]   2.00-3.00   sec  65.8 MBytes   551 Mbits/sec    0    314 KBytes       
+[  5]   3.00-4.00   sec  42.2 MBytes   355 Mbits/sec    1    314 KBytes       
+[  5]   4.00-5.01   sec  77.1 MBytes   640 Mbits/sec    0    314 KBytes       
+- - - - - - - - - - - - - - - - - - - - - - - - -
+[ ID] Interval           Transfer     Bitrate         Retr
+[  5]   0.00-5.01   sec   386 MBytes   646 Mbits/sec    2             sender
+[  5]   0.00-5.01   sec   386 MBytes   647 Mbits/sec                  receiver
+
+iperf Done.
