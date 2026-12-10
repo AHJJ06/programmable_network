@@ -1,0 +1,78 @@
+module example-wifi {    
+    namespace "urn:example:wifi";
+    prefix wf;
+
+    import example-vlans {
+        prefix v1;
+    }
+
+    revision 2026-12-10 {
+        description "Add optional max-clients.";
+    }
+
+    revision 2026-12-09 {
+        description "Initial revision."
+    }
+
+    container wifi {
+        list network {
+            key "ssid";
+
+            leaf ssid {
+                type string {
+                    length "1..32";
+                }
+            }
+
+            leaf vlan {
+                type leafref {
+                    path "/v1:vlans/v1:vlan/v1:id";
+                }
+                mandatory true;
+            }
+
+            leaf security {
+                type enumeration {
+                    enum open;
+                    enum wpa2-personal;
+                    enum wpa3-personal;
+                }
+                default "wpa3-personal";
+            }
+
+            leaf passphrase {
+                when "../security != 'open'";
+
+                type string {
+                    length "0..63";
+                }
+
+                mandatory true;
+            }
+
+            leaf-list bands {
+                type enumeration {
+                    enum "2.4";
+                    enum "5";
+                    enum "6";
+                }
+
+                min-elements 1;
+            }
+
+            leaf hidden {
+                type boolean;
+                default false;
+            }
+
+            leaf clients {
+                config false;
+                type uint32;
+            }
+
+            leaf max-clients {
+                type uint16;
+            }
+        }
+    }
+}
