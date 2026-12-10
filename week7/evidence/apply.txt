@@ -1,0 +1,127 @@
+Logged in as netops
+
+Read 4 VLANs and 0 ACL entries.
+
+Synchronization plan:
+  CREATE VLAN: ID=30, name=guests
+  CREATE VLAN: ID=40, name=research
+  CREATE VLAN: ID=50, name=management
+  CREATE VLAN: ID=60, name=iot
+  DELETE VLAN: ID=99, name=old-guest
+  CREATE ACL: description=guests-no-management-dns
+  CREATE ACL: description=research-to-servers-ssh
+  CREATE ACL: description=guests-no-ssh
+  CREATE ACL: description=users-to-servers-https
+
+Total changes: 9
+Applied: CREATE VLAN
+Applied: CREATE VLAN
+503: retrying in 1.13s
+Applied: CREATE VLAN
+503: retrying in 1.35s
+Applied: CREATE VLAN
+503: retrying in 1.53s
+Applied: DELETE VLAN
+No response. Retrying in 1.74s
+Applied: CREATE ACL
+Applied: CREATE ACL
+No response. Retrying in 1.10s
+Applied: CREATE ACL
+Applied: CREATE ACL
+
+Verification:
+  VLANs: MATCH
+  ACLs:  MATCH
+
+SUCCESS: API matches intent.yaml
+
+Total HTTP requests: 19
+
+===== AUDIT =====
+{
+  "writes": 9,
+  "items": [
+    {
+      "seq": 1,
+      "time": "13:02:35",
+      "method": "POST",
+      "path": "/api/v1/vlans",
+      "status": 201,
+      "change": "created VLAN 30 guests"
+    },
+    {
+      "seq": 2,
+      "time": "13:02:35",
+      "method": "POST",
+      "path": "/api/v1/vlans",
+      "status": 201,
+      "change": "created VLAN 40 research"
+    },
+    {
+      "seq": 3,
+      "time": "13:02:36",
+      "method": "POST",
+      "path": "/api/v1/vlans",
+      "status": 201,
+      "change": "created VLAN 50 management"
+    },
+    {
+      "seq": 4,
+      "time": "13:02:38",
+      "method": "POST",
+      "path": "/api/v1/vlans",
+      "status": 201,
+      "change": "created VLAN 60 iot"
+    },
+    {
+      "seq": 5,
+      "time": "13:02:39",
+      "method": "DELETE",
+      "path": "/api/v1/vlans/99",
+      "status": 204,
+      "change": "deleted VLAN 99"
+    },
+    {
+      "seq": 6,
+      "time": "13:02:39",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 1: deny 10.39.30.0/24 \u2192 10.39.50.0/24 udp/53"
+    },
+    {
+      "seq": 7,
+      "time": "13:02:41",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 2: permit 10.39.40.0/24 \u2192 10.39.20.0/24 tcp/22"
+    },
+    {
+      "seq": 8,
+      "time": "13:02:41",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 3: deny 10.39.30.0/24 \u2192 10.39.20.0/24 tcp/22"
+    },
+    {
+      "seq": 9,
+      "time": "13:02:42",
+      "method": "POST",
+      "path": "/api/v1/acl/entries",
+      "status": 201,
+      "change": "added ACL entry 4: permit 10.39.10.0/24 \u2192 10.39.20.0/24 tcp/443"
+    }
+  ]
+}
+
+===== FINAL VLAN STATE =====
+{
+  "error": "unknown token"
+}
+
+===== FINAL ACL STATE =====
+{
+  "error": "unknown token"
+}
