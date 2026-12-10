@@ -1,0 +1,108 @@
+
+module wic2005-intent {
+  yang-version 1.1;
+  namespace "urn:wic2005:intent";
+  prefix wi;
+
+  import ietf-inet-types {
+    prefix inet;
+  }
+
+  organization "WIC2005";
+  description
+    "YANG model for the Week 8 network intent.";
+
+  revision 2026-12-10 {
+    description "Revision 2: Add optional ACL logging flag.";
+  }
+
+  revision 2026-12-09 {
+    description "Initial intent model.";
+  }
+
+  container intent {
+    leaf student_id_last4 {
+      type string {
+        pattern '4939';
+      }
+      mandatory true;
+    }
+
+    list vlans {
+      key "id";
+      min-elements 6;
+
+      leaf id {
+        type uint16 {
+          range "2..4093";
+        }
+      }
+
+      leaf name {
+        type string {
+          length "1..32";
+          pattern '[A-Za-z0-9_-]+';
+        }
+        mandatory true;
+      }
+    }
+
+    list acl {
+      key "description";
+      min-elements 4;
+
+      leaf description {
+        type string;
+      }
+
+      leaf action {
+        type enumeration {
+          enum permit;
+          enum deny;
+        }
+        mandatory true;
+      }
+
+      leaf src {
+        type inet:ipv4-prefix {
+          pattern '10\.39\.[0-9]{1,3}\.[0-9]{1,3}/(1[6-9]|2[0-9]|3[0-2])';
+        }
+        mandatory true;
+      }
+
+      leaf dst {
+        type inet:ipv4-prefix {
+          pattern '10\.39\.[0-9]{1,3}\.[0-9]{1,3}/(1[6-9]|2[0-9]|3[0-2])';
+        }
+        mandatory true;
+      }
+
+      leaf protocol {
+        type enumeration {
+          enum tcp;
+          enum udp;
+          enum icmp;
+          enum any;
+        }
+        default any;
+      }
+
+      leaf port {
+        when "../protocol = 'tcp' or ../protocol = 'udp'";
+        type inet:port-number {
+          range "1..65535";
+        }
+      }
+
+      leaf log {
+        type boolean;
+        default false;
+        description "Whether to enable logging for this ACL entry.";
+      }
+    }
+
+    must "count(acl[action='permit']) >= 1";
+    must "count(acl[action='deny']) >= 1";
+    must "count(acl[port]) >= 1";
+  }
+}
