@@ -1,0 +1,13 @@
+ok    bad-duplicate-description.yaml                Duplicate instance of "acl". (/wic2005-intent:intent/acl[description='guests-no-ssh']) (li
+ok    bad-fewer-acls.yaml                           Too few "acl" instances. (/wic2005-intent:intent/acl[description='users-to-servers-https']
+ok    bad-fewer-vlans.yaml                          Too few "vlans" instances. (/wic2005-intent:intent/vlans[id='50'])
+ok    bad-invalid-port.yaml                         Unsatisfied range - value "0" is out of the allowed range. (/wic2005-intent:intent/acl[des
+ok    bad-no-deny.yaml                              Must condition "count(acl[action='deny']) >= 1" not satisfied. (/wic2005-intent:intent)
+ok    bad-no-permit.yaml                            Must condition "count(acl[action='permit']) >= 1" not satisfied. (/wic2005-intent:intent)
+ok    bad-outside-block.yaml                        Unsatisfied pattern - "192.0.2.0/24" does not conform to "10\.39\.[0-9]{1,3}\.[0-9]{1,3}/(
+ok    bad-port-protocol.yaml                        When condition "../protocol = 'tcp' or ../protocol = 'udp'" not satisfied. (/wic2005-inten
+ok    bad-vlan-1.yaml                               Unsatisfied range - value "1" is out of the allowed range. (/wic2005-intent:intent/vlans/i
+ok    bad-vlan-4095.yaml                            Unsatisfied range - value "4095" is out of the allowed range. (/wic2005-intent:intent/vlan
+ok    bad-vlan-name.yaml                            Unsatisfied pattern - "bad name" does not conform to "[A-Za-z0-9_-]+". (/wic2005-intent:in
+ok    good.yaml                                     
+All tests behaved as expected.

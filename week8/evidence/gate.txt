@@ -1,0 +1,26 @@
+===== WITH CREDENTIALS =====
+INTENT VALID.
+Logged in as netops
+
+Read 4 VLANs and 0 ACL entries.
+
+Synchronization plan:
+  CREATE VLAN: ID=4095, name=users
+  CREATE VLAN: ID=30, name=guests
+  CREATE VLAN: ID=40, name=research
+  CREATE VLAN: ID=50, name=management
+  CREATE VLAN: ID=60, name=iot
+  DELETE VLAN: ID=10, name=users
+  DELETE VLAN: ID=99, name=old-guest
+  CREATE ACL: description=guests-no-ssh
+  CREATE ACL: description=users-to-servers-https
+  CREATE ACL: description=research-to-servers-ssh
+  CREATE ACL: description=guests-no-management-dns
+
+Total changes: 11
+
+DRY RUN: No changes made.
+
+===== WITHOUT CREDENTIALS =====
+INTENT VALID.
+Set LAB_USERNAME and LAB_PASSWORD first.

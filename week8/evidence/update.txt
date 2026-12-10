@@ -1,0 +1,6 @@
+===== REVISION 2: BACKWARD COMPATIBILITY =====
+COMPATIBLE
+
+===== SCRATCH: BREAKING CHANGE =====
+scratch/wic2005-intent.yang:36: error: the range has been illegally restricted (RFC 7950: sec. 11, p5, bullet 3)
+BREAKING CHANGE DETECTED
