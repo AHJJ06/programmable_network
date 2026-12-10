@@ -1,0 +1,6 @@
+logged in as netops
+239 devices read (the API says 239), in 31 requests; saved devices.json
+  johor: 59
+  kl-hq: 60
+  penang: 60
+  pj-dc: 60
